@@ -1,0 +1,399 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@property --chase-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --bg-canvas: #07090f;
+  --surface-armor: #0e131f;
+  --surface-armor-hi: #1a2338;
+  --accent-crimson: #ff003c;
+  --accent-cyan: #00d2ff;
+  --accent-magenta: #e11d9a;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Deep dark carbon-fiber weave grid + arena neon rim ambience */
+.carbon-bg {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 0, 60, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(0, 210, 255, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(225, 29, 154, 0.1) 0%, transparent 48%),
+    linear-gradient(27deg, #0b0f19 5px, transparent 5px),
+    linear-gradient(207deg, #0b0f19 5px, transparent 5px),
+    linear-gradient(27deg, #101624 5px, transparent 5px),
+    linear-gradient(207deg, #101624 5px, transparent 5px),
+    linear-gradient(90deg, #090d16 10px, transparent 10px),
+    linear-gradient(
+      #0c111d 25%,
+      #090d16 25%,
+      #090d16 50%,
+      transparent 50%,
+      transparent 75%,
+      #0f1524 75%,
+      #0f1524
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 5px,
+    10px 0,
+    0 10px,
+    10px 5px,
+    0 0,
+    0 0;
+}
+
+/* Continuous conic-gradient laser chase light animation */
+@keyframes chase-spin {
+  from {
+    --chase-angle: 0deg;
+  }
+  to {
+    --chase-angle: 360deg;
+  }
+}
+
+.neon-frame-main,
+.neon-frame-cam,
+.neon-frame-promo {
+  position: relative;
+  border-radius: 14px;
+  padding: 5px;
+  background: linear-gradient(145deg, #25304a 0%, #0d121e 50%, #1d2740 100%);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.neon-frame-main::before,
+.neon-frame-cam::before,
+.neon-frame-promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 3px;
+  animation: chase-spin 4.2s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.neon-frame-main::before {
+  background: conic-gradient(
+    from var(--chase-angle),
+    #ff003c 0deg,
+    #ff4d79 38deg,
+    rgba(255, 0, 60, 0.14) 80deg,
+    rgba(0, 210, 255, 0.14) 140deg,
+    #00d2ff 185deg,
+    #70ecff 220deg,
+    rgba(0, 210, 255, 0.16) 270deg,
+    rgba(255, 0, 60, 0.16) 320deg,
+    #ff003c 360deg
+  );
+}
+
+.neon-frame-cam::before {
+  animation-duration: 3.6s;
+  background: conic-gradient(
+    from var(--chase-angle),
+    #00d2ff 0deg,
+    #66e8ff 42deg,
+    rgba(0, 210, 255, 0.12) 95deg,
+    rgba(255, 0, 60, 0.12) 150deg,
+    #ff003c 195deg,
+    #ff5c82 230deg,
+    rgba(255, 0, 60, 0.14) 295deg,
+    #00d2ff 360deg
+  );
+}
+
+.neon-frame-promo::before {
+  animation-duration: 4.8s;
+  animation-direction: reverse;
+  background: conic-gradient(
+    from var(--chase-angle),
+    #c026d3 0deg,
+    #f43f5e 48deg,
+    rgba(192, 38, 211, 0.14) 105deg,
+    #00d2ff 175deg,
+    #60a5fa 220deg,
+    rgba(0, 210, 255, 0.14) 275deg,
+    #ff003c 320deg,
+    #c026d3 360deg
+  );
+}
+
+.neon-frame-main::after,
+.neon-frame-cam::after,
+.neon-frame-promo::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0.45;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.neon-frame-main::after {
+  background: linear-gradient(90deg, rgba(255, 0, 60, 0.65) 0%, rgba(15, 23, 42, 0.1) 50%, rgba(0, 210, 255, 0.65) 100%);
+}
+
+.neon-frame-cam::after {
+  background: linear-gradient(135deg, rgba(255, 0, 60, 0.55) 0%, rgba(0, 210, 255, 0.55) 100%);
+}
+
+.neon-frame-promo::after {
+  background: linear-gradient(135deg, rgba(225, 29, 154, 0.55) 0%, rgba(0, 210, 255, 0.52) 55%, rgba(255, 0, 60, 0.5) 100%);
+}
+
+/* Chill mode tones down heavy blurs and slows chase spin */
+.chill-mode .neon-frame-main::after,
+.chill-mode .neon-frame-cam::after,
+.chill-mode .neon-frame-promo::after {
+  filter: blur(4px);
+  opacity: 0.25;
+}
+
+.chill-mode .neon-frame-main::before,
+.chill-mode .neon-frame-cam::before,
+.chill-mode .neon-frame-promo::before {
+  animation-duration: 7s;
+}
+
+/* Armor metallic corner clips */
+.armor-bevel {
+  background: linear-gradient(180deg, #1a2338 0%, #0d1320 55%, #090d16 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.65),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Metallic silver beveled title with 4-second glossy shimmer sweep */
+@keyframes metallic-shimmer {
+  0% {
+    background-position: -160% 0;
+  }
+  42% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.metallic-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e8f0 32%,
+    #94a3b8 54%,
+    #f8fafc 74%,
+    #64748b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #090d16) drop-shadow(0 6px 18px rgba(0, 210, 255, 0.25));
+}
+
+.metallic-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.95) 48%,
+    rgba(0, 210, 255, 0.75) 52%,
+    transparent 72%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallic-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Levitation animations for floating header art */
+@keyframes float-levitate {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes float-levitate-alt {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(-2deg);
+  }
+}
+
+.animate-levitate {
+  animation: float-levitate 4.4s ease-in-out infinite;
+}
+
+.animate-levitate-alt {
+  animation: float-levitate-alt 4.9s ease-in-out infinite;
+}
+
+/* Breathing crimson glow for center SUBSCRIBE button */
+@keyframes subscribe-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(255, 0, 60, 0.58),
+      0 0 34px rgba(255, 0, 60, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(255, 0, 60, 0.92),
+      0 0 54px rgba(255, 0, 60, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: scale(1.028);
+  }
+}
+
+.btn-subscribe-breathe {
+  animation: subscribe-breathe 2.6s ease-in-out infinite;
+}
+
+/* Beveled cyberpunk action button geometry */
+.cyber-btn {
+  position: relative;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.cyber-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Rising celebratory burst icon particles */
+@keyframes burst-rise {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(var(--bx-mid), -44px, 0) scale(1.22) rotate(var(--brot-mid));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx-end), -138px, 0) scale(0.85) rotate(var(--brot-end));
+  }
+}
+
+.burst-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  animation: burst-rise 980ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Ribbon banner clip */
+.ribbon-banner {
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+}
+
+/* Custom thin dark scrollbar inside Customize drawer */
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 9, 15, 0.6);
+}
+
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 210, 255, 0.32);
+  border-radius: 999px;
+}
+
+.drawer-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 60, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-levitate,
+  .animate-levitate-alt,
+  .btn-subscribe-breathe,
+  .metallic-title::after,
+  .neon-frame-main::before,
+  .neon-frame-cam::before,
+  .neon-frame-promo::before {
+    animation: none !important;
+  }
+}

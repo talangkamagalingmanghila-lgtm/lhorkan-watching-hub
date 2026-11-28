@@ -1,0 +1,6 @@
+{
+  "name": "Cyberpunk Reaction & Promo Overlay Hub",
+  "description": "Animated 16:9 cyberpunk e-sports YouTube reaction, streamer cam, and member promo overlay hub built for StreamYard browser tab capture.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}
